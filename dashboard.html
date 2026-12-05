@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Resumen de pedidos y administración por roles del panel de mayoreo.">
+    <title>Panel de usuario | La Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body class="panel" data-pagina="dashboard" data-protegida>
+    <header>
+        <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+        <nav class="navbar navbar-expand-lg navbar-pastel sticky-top" aria-label="Navegación del panel">
+            <div class="container">
+                <a class="navbar-brand logo" href="dashboard.html">
+                    <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link active" href="dashboard.html" aria-current="page">Mi resumen</a></li>
+                        <li class="nav-item"><a class="nav-link" href="consulta.html">Catálogo</a></li>
+                        <li class="nav-item" data-roles="admin,usuario"><a class="nav-link" href="captura.html">Nuevo pedido</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-nav" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                                <i class="fas fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="py-5">
+        <div class="container">
+            <header class="mb-4">
+                <span class="badge bg-dark mb-2" id="badgeRolActivo">Rol</span>
+                <h1 id="saludo">Hola, Administrador</h1>
+                <p class="texto-suave" id="descripcionRol">Panel de gestión operativa y control de acceso por roles.</p>
+            </header>
+
+            <section aria-labelledby="titulo-indicadores">
+                <h2 id="titulo-indicadores" class="visually-hidden">Indicadores</h2>
+                <div class="row g-3">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-bag-shopping" aria-hidden="true"></i></div>
+                            <div>
+                                <p class="stat-valor" id="statActivos">0</p>
+                                <p class="stat-etiqueta">Pedidos activos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star" aria-hidden="true"></i></div>
+                            <div>
+                                <p class="stat-valor" id="statNivel">Nivel Oro</p>
+                                <p class="stat-etiqueta" id="statNivelEtiqueta">Cliente mayorista</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-sack-dollar" aria-hidden="true"></i></div>
+                            <div>
+                                <p class="stat-valor" id="statMonto">$0.00</p>
+                                <p class="stat-etiqueta">Monto en pedidos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-truck" aria-hidden="true"></i></div>
+                            <div>
+                                <p class="stat-valor" id="statEntrega">—</p>
+                                <p class="stat-etiqueta">Próxima entrega</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5" aria-labelledby="titulo-actividad">
+                <h2 id="titulo-actividad" class="h3 mb-3">Actividad y Gestión</h2>
+                <ul class="nav nav-tabs" id="tabsActividad" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-pedidos" data-bs-toggle="tab" data-bs-target="#panel-pedidos" type="button" role="tab" aria-controls="panel-pedidos" aria-selected="true">Pedidos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-top" data-bs-toggle="tab" data-bs-target="#panel-top" type="button" role="tab" aria-controls="panel-top" aria-selected="false">Más solicitados</button>
+                    </li>
+                    <li class="nav-item" role="presentation" data-roles="admin">
+                        <button class="nav-link" id="tab-usuarios" data-bs-toggle="tab" data-bs-target="#panel-usuarios" type="button" role="tab" aria-controls="panel-usuarios" aria-selected="false">Usuarios y Empleados</button>
+                    </li>
+                    <li class="nav-item" role="presentation" data-roles="admin,usuario,cocina,repartidor">
+                        <button class="nav-link" id="tab-perfil" data-bs-toggle="tab" data-bs-target="#panel-perfil" type="button" role="tab" aria-controls="panel-perfil" aria-selected="false">Modificar Mi Perfil</button>
+                    </li>
+                </ul>
+                <div class="tab-content pt-3">
+                    <div class="tab-pane fade show active" id="panel-pedidos" role="tabpanel" aria-labelledby="tab-pedidos" tabindex="0">
+                        <div class="table-responsive tabla-wrap">
+                            <table class="table table-pastel table-hover align-middle mb-0">
+                                <caption class="visually-hidden">Pedidos recientes</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Folio</th>
+                                        <th scope="col">Negocio</th>
+                                        <th scope="col">Producto</th>
+                                        <th scope="col">Cantidad</th>
+                                        <th scope="col">Entrega</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaPedidos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="panel-top" role="tabpanel" aria-labelledby="tab-top" tabindex="0">
+                        <p class="texto-suave">Unidades solicitadas por producto en todos los pedidos.</p>
+                        <ol class="list-unstyled mb-0" id="listaTop"></ol>
+                    </div>
+
+                    <div class="tab-pane fade" id="panel-usuarios" role="tabpanel" aria-labelledby="tab-usuarios" data-roles="admin" tabindex="0">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="h5 mb-0">Gestión de Cuentas y Roles</h3>
+                            <button type="button" class="btn btn-primary btn-sm" id="btnNuevoUsuarioAdmin">+ Nuevo Usuario / Empleado</button>
+                        </div>
+                        <div class="table-responsive tabla-wrap">
+                            <table class="table table-pastel table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Área / Negocio</th>
+                                        <th>Rol</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaUsuariosAdmin"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="panel-perfil" role="tabpanel" aria-labelledby="tab-perfil" tabindex="0">
+                        <div id="alertaPerfil"></div>
+                        <form id="formMiPerfil" class="row g-3 col-md-8">
+                            <div class="col-md-6">
+                                <label for="perfilNombre" class="form-label">Nombre completo</label>
+                                <input type="text" id="perfilNombre" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perfilNegocio" class="form-label">Negocio o Área</label>
+                                <input type="text" id="perfilNegocio" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perfilClave" class="form-label">Contraseña</label>
+                                <input type="text" id="perfilClave" class="form-control" required minlength="6">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Guardar cambios de perfil</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5" aria-labelledby="titulo-accesos">
+                <h2 id="titulo-accesos" class="h3 mb-3">Accesos rápidos</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <a class="acceso-card" href="consulta.html">
+                            <i class="fas fa-book-open" aria-hidden="true"></i>
+                            <h3 class="h4 mt-2">Catálogo completo</h3>
+                            <p class="texto-suave mb-0">Consulta precios, pedidos mínimos y tiempos de entrega.</p>
+                        </a>
+                    </div>
+                    <div class="col-md-6" data-roles="admin,usuario">
+                        <a class="acceso-card" href="captura.html">
+                            <i class="fas fa-file-circle-plus" aria-hidden="true"></i>
+                            <h3 class="h4 mt-2">Nuevo pedido</h3>
+                            <p class="texto-suave mb-0">Captura un pedido por mayoreo y revisa su total al instante.</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-pastel">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                    </a>
+                    <p>Proveedor de repostería premium para negocios y eventos a nivel nacional.</p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (se abre en una pestaña nueva)"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (se abre en una pestaña nueva)"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Enlaces rápidos</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Inicio</a></li>
+                        <li class="mb-2"><a href="index.html#pasteles">Pasteles</a></li>
+                        <li class="mb-2"><a href="index.html#mayoreo">Mayoreo</a></li>
+                        <li class="mb-2"><a href="registro.html">Crear cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Información legal</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Términos y condiciones</li>
+                        <li class="mb-2">Política de privacidad</li>
+                        <li class="mb-2">Política de envíos</li>
+                        <li class="mb-2">Preguntas frecuentes</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Contáctanos</h2>
+                    <address class="contact-info mb-0">
+                        <p class="mb-2"><i class="fas fa-location-dot" aria-hidden="true"></i> León, Gto.</p>
+                        <p class="mb-2"><i class="fas fa-phone" aria-hidden="true"></i> +52 477 123 4567</p>
+                        <p class="mb-2"><i class="fas fa-envelope" aria-hidden="true"></i> ventas@tupasteleria.com</p>
+                        <p class="mb-0"><i class="fas fa-clock" aria-hidden="true"></i> Lun-Vie: 8am-6pm</p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">© 2026 La Pastelería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Cerrar Sesión -->
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloCerrarSesion" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="tituloCerrarSesion">¿Cerrar sesión?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Saldrás del panel y volverás a la página de inicio.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarSalida">Sí, cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Modificar Pedido -->
+    <div class="modal fade" id="modalEditarPedido" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" id="formEditarPedido">
+                <div class="modal-header">
+                    <h2 class="modal-title h4">Modificar Pedido</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editPedidoFolio">
+                    <div class="mb-3">
+                        <label for="editPedidoNegocio" class="form-label">Negocio</label>
+                        <input type="text" id="editPedidoNegocio" class="form-control" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="editPedidoCantidad" class="form-label">Cantidad</label>
+                            <input type="number" id="editPedidoCantidad" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="editPedidoEntrega" class="form-label">Fecha de entrega</label>
+                            <input type="date" id="editPedidoEntrega" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPedidoEstado" class="form-label">Estado del pedido</label>
+                        <select id="editPedidoEstado" class="form-select"></select>
+                    </div>
+                    <div class="mb-0">
+                        <label for="editPedidoNotas" class="form-label">Notas / Observaciones</label>
+                        <textarea id="editPedidoNotas" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Modificar/Crear Usuario o Empleado (Admin) -->
+    <div class="modal fade" id="modalUsuarioAdmin" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" id="formUsuarioAdmin">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="tituloModalUsuario">Gestionar Usuario</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="userAdminId">
+                    <div class="mb-3">
+                        <label for="userAdminNombre" class="form-label">Nombre completo</label>
+                        <input type="text" id="userAdminNombre" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="userAdminCorreo" class="form-label">Correo electrónico</label>
+                        <input type="email" id="userAdminCorreo" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="userAdminClave" class="form-label">Contraseña</label>
+                        <input type="text" id="userAdminClave" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="userAdminNegocio" class="form-label">Negocio / Área asignada</label>
+                        <input type="text" id="userAdminNegocio" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="userAdminRol" class="form-label">Rol del sistema</label>
+                        <select id="userAdminRol" class="form-select" required>
+                            <option value="usuario">Usuario / Cliente</option>
+                            <option value="cocina">Empleado de Cocina</option>
+                            <option value="repartidor">Empleado Repartidor</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="userAdminActivo" checked>
+                        <label class="form-check-label" for="userAdminActivo">Cuenta activa</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta el catálogo de pasteles por mayoreo con búsqueda, filtros y API JSON.">
+    <title>Catálogo de pasteles | La Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body class="panel" data-pagina="consulta" data-protegida>
+    <header>
+        <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+        <nav class="navbar navbar-expand-lg navbar-pastel sticky-top" aria-label="Navegación del panel">
+            <div class="container">
+                <a class="navbar-brand logo" href="dashboard.html">
+                    <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html">Mi resumen</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="consulta.html" aria-current="page">Catálogo</a></li>
+                        <li class="nav-item" data-roles="admin,usuario"><a class="nav-link" href="captura.html">Nuevo pedido</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-nav" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                                <i class="fas fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="py-5">
+        <div class="container">
+            <nav aria-label="Ruta de navegación">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="dashboard.html">Panel</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Catálogo</li>
+                </ol>
+            </nav>
+
+            <header class="mb-4">
+                <h1>Consulta de pasteles disponibles</h1>
+                <p class="texto-suave">Listado de productos para la temporada actual.</p>
+                <button type="button" class="btn btn-primary btn-sm mt-2 d-none" data-solo-admin id="btnNuevoProductoAdmin">+ Nuevo Producto</button>
+            </header>
+
+            <section aria-label="Búsqueda y filtros">
+                <form class="row g-3 align-items-end" role="search" id="filtros">
+                    <div class="col-md-6">
+                        <label for="buscador" class="form-label">Buscar producto</label>
+                        <input type="search" id="buscador" class="form-control" placeholder="Ej. chocolate, boda, cupcakes" autocomplete="off">
+                    </div>
+                    <div class="col-sm-8 col-md-4">
+                        <label for="filtroCategoria" class="form-label">Categoría</label>
+                        <select id="filtroCategoria" class="form-select">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4 col-md-2">
+                        <button type="button" id="btnLimpiar" class="btn btn-outline-primary w-100">Limpiar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="mt-4" aria-labelledby="titulo-tabla">
+                <h2 id="titulo-tabla" class="visually-hidden">Resultados</h2>
+                <p id="contadorResultados" class="texto-suave" aria-live="polite"></p>
+                <div class="table-responsive tabla-wrap">
+                    <table class="table table-pastel table-hover align-middle mb-0">
+                        <caption class="visually-hidden">Catálogo de pasteles por mayoreo</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nombre del producto</th>
+                                <th scope="col">Categoría</th>
+                                <th scope="col">Pedido mínimo</th>
+                                <th scope="col">Precio mayoreo</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mt-5 pt-4 border-top" aria-labelledby="titulo-api">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h2 id="titulo-api" class="h3 mb-1">Inspiración Internacional (API JSON Externa)</h2>
+                        <p id="estadoApiPostres" class="texto-suave mb-0" aria-live="polite">Cargando recetas desde TheMealDB...</p>
+                    </div>
+                    <button type="button" id="btnConsultarApi" class="btn btn-outline-primary btn-sm">Actualizar API JSON</button>
+                </div>
+                <div class="row g-4" id="gridApiPostres"></div>
+            </section>
+
+            <p class="mt-4"><a href="dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al panel</a></p>
+        </div>
+    </main>
+
+    <!-- Modal Detalle Producto -->
+    <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="detalleTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="detalleTitulo">Producto</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-5" id="detalleImagen"></div>
+                        <div class="col-md-7">
+                            <p id="detalleDescripcion" class="texto-suave"></p>
+                            <dl class="row mb-0">
+                                <dt class="col-sm-5">Categoría</dt>
+                                <dd class="col-sm-7" id="detalleCategoria"></dd>
+                                <dt class="col-sm-5">Pedido mínimo</dt>
+                                <dd class="col-sm-7" id="detalleMinimo"></dd>
+                                <dt class="col-sm-5">Anticipación</dt>
+                                <dd class="col-sm-7" id="detalleAnticipacion"></dd>
+                                <dt class="col-sm-5">Precio mayoreo</dt>
+                                <dd class="col-sm-7" id="detallePrecio"></dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="captura.html" class="btn btn-primary" id="detallePedir" data-roles="admin,usuario"><i class="fas fa-file-circle-plus" aria-hidden="true"></i> Hacer pedido</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear/Editar Producto (Admin) -->
+    <div class="modal fade" id="modalProductoAdmin" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" id="formProductoAdmin">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="tituloModalProdAdmin">Producto</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="prodAdminId">
+                    <div class="mb-3">
+                        <label for="prodAdminNombre" class="form-label">Nombre del producto</label>
+                        <input type="text" id="prodAdminNombre" class="form-control" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="prodAdminCategoria" class="form-label">Categoría</label>
+                            <input type="text" id="prodAdminCategoria" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="prodAdminPrecio" class="form-label">Precio ($ MXN)</label>
+                            <input type="number" id="prodAdminPrecio" class="form-control" min="1" required>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="prodAdminMinimo" class="form-label">Pedido mínimo</label>
+                            <input type="number" id="prodAdminMinimo" class="form-control" min="1" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="prodAdminAnticipacion" class="form-label">Anticipación</label>
+                            <input type="text" id="prodAdminAnticipacion" class="form-control" value="5-7 días">
+                        </div>
+                    </div>
+                    <div class="mb-0">
+                        <label for="prodAdminDescripcion" class="form-label">Descripción</label>
+                        <textarea id="prodAdminDescripcion" class="form-control" rows="2" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-pastel">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                    </a>
+                    <p>Proveedor de repostería premium para negocios y eventos a nivel nacional.</p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (se abre en una pestaña nueva)"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (se abre en una pestaña nueva)"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Enlaces rápidos</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Inicio</a></li>
+                        <li class="mb-2"><a href="index.html#pasteles">Pasteles</a></li>
+                        <li class="mb-2"><a href="index.html#mayoreo">Mayoreo</a></li>
+                        <li class="mb-2"><a href="registro.html">Crear cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Información legal</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Términos y condiciones</li>
+                        <li class="mb-2">Política de privacidad</li>
+                        <li class="mb-2">Política de envíos</li>
+                        <li class="mb-2">Preguntas frecuentes</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Contáctanos</h2>
+                    <address class="contact-info mb-0">
+                        <p class="mb-2"><i class="fas fa-location-dot" aria-hidden="true"></i> León, Gto.</p>
+                        <p class="mb-2"><i class="fas fa-phone" aria-hidden="true"></i> +52 477 123 4567</p>
+                        <p class="mb-2"><i class="fas fa-envelope" aria-hidden="true"></i> ventas@tupasteleria.com</p>
+                        <p class="mb-0"><i class="fas fa-clock" aria-hidden="true"></i> Lun-Vie: 8am-6pm</p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">© 2026 La Pastelería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloCerrarSesion" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="tituloCerrarSesion">¿Cerrar sesión?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Saldrás del panel y volverás a la página de inicio.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarSalida">Sí, cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

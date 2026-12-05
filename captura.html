@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Captura un pedido por mayoreo y consulta su total con descuento por volumen.">
+    <title>Nuevo pedido | La Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body class="panel" data-pagina="captura" data-protegida>
+    <header>
+        <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+        <nav class="navbar navbar-expand-lg navbar-pastel sticky-top" aria-label="Navegación del panel">
+            <div class="container">
+                <a class="navbar-brand logo" href="dashboard.html">
+                    <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html">Mi resumen</a></li>
+                        <li class="nav-item"><a class="nav-link" href="consulta.html">Catálogo</a></li>
+                        <li class="nav-item" data-roles="admin,usuario"><a class="nav-link active" href="captura.html" aria-current="page">Nuevo pedido</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <button type="button" class="btn btn-nav" data-bs-toggle="modal" data-bs-target="#modalCerrarSesion">
+                                <i class="fas fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="py-5">
+        <div class="container">
+            <nav aria-label="Ruta de navegación">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="dashboard.html">Panel</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Nuevo pedido</li>
+                </ol>
+            </nav>
+
+            <header class="mb-4">
+                <h1>Nuevo pedido por mayoreo</h1>
+                <p class="texto-suave">Captura los datos del pedido; el total se calcula al instante.</p>
+            </header>
+
+            <div id="alertaPedido" aria-live="polite"></div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <section aria-labelledby="titulo-datos">
+                        <h2 id="titulo-datos" class="h3 mb-3">Datos del pedido</h2>
+                        <form id="formPedido" novalidate>
+                            <div class="row">
+                                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="negocio_ped" class="form-label">Nombre del negocio</label>
+                        <input type="text" id="negocio_ped" name="negocio_ped" class="form-control" autocomplete="organization" required aria-describedby="negocio_ped-error">
+                        <div id="negocio_ped-error" class="invalid-feedback"></div>
+                    </div>
+                                </div>
+                                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="correo_ped" class="form-label">Correo de contacto</label>
+                        <input type="email" id="correo_ped" name="correo_ped" class="form-control" autocomplete="email" required aria-describedby="correo_ped-error">
+                        <div id="correo_ped-error" class="invalid-feedback"></div>
+                    </div>
+                                </div>
+                                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="telefono_ped" class="form-label">Teléfono (opcional)</label>
+                        <input type="tel" id="telefono_ped" name="telefono_ped" class="form-control" autocomplete="tel" inputmode="tel" aria-describedby="telefono_ped-error">
+                        <div id="telefono_ped-error" class="invalid-feedback"></div>
+                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="producto_ped" class="form-label">Producto</label>
+                                        <select id="producto_ped" name="producto_ped" class="form-select" required aria-describedby="producto_ped-error">
+                                            <option value="" disabled selected>Selecciona un producto</option>
+                                        </select>
+                                        <div id="producto_ped-error" class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="cantidad_ped" class="form-label">Cantidad (unidades)</label>
+                                        <div class="input-group has-validation">
+                                            <button type="button" class="btn btn-outline-primary" id="btnMenos" aria-label="Disminuir 10 unidades"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                                            <input type="number" id="cantidad_ped" name="cantidad_ped" class="form-control text-center" inputmode="numeric" min="1" step="1" required aria-describedby="cantidad_ped-error">
+                                            <button type="button" class="btn btn-outline-primary" id="btnMas" aria-label="Aumentar 10 unidades"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                                            <div id="cantidad_ped-error" class="invalid-feedback"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="fecha_ped" class="form-label">Fecha de entrega</label>
+                        <input type="date" id="fecha_ped" name="fecha_ped" class="form-control" required aria-describedby="fecha_ped-error fecha_ped-ayuda">
+                        <div id="fecha_ped-error" class="invalid-feedback"></div>
+                        <div id="fecha_ped-ayuda" class="form-text">Respeta los días de anticipación del producto.</div>
+                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="notas_ped" class="form-label">Notas (opcional)</label>
+                                        <textarea id="notas_ped" name="notas_ped" class="form-control" rows="3" maxlength="200" aria-describedby="contadorNotas"></textarea>
+                                        <div id="contadorNotas" class="form-text text-end">0/200</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Registrar pedido</button>
+                        </form>
+                    </section>
+                </div>
+
+                <aside class="col-lg-4" aria-labelledby="titulo-resumen">
+                    <div class="card resumen-pedido">
+                        <div class="card-body p-4">
+                            <h2 id="titulo-resumen" class="h4 mb-3">Resumen</h2>
+                            <dl class="mb-0">
+                                <dt>Producto</dt><dd id="resProducto">—</dd>
+                                <dt>Precio por unidad</dt><dd id="resPrecio">—</dd>
+                                <dt>Cantidad</dt><dd id="resCantidad">0 u.</dd>
+                                <dt>Subtotal</dt><dd id="resSubtotal">$0.00</dd>
+                                <dt>Descuento por volumen</dt><dd id="resDescuento">$0.00</dd>
+                            </dl>
+                            <div class="resumen-total d-flex justify-content-between">
+                                <span>Total</span><span id="resTotal">$0.00</span>
+                            </div>
+                            <p class="small mt-3 mb-0">10% de descuento desde 100 unidades y 15% desde 500.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <p class="mt-4"><a href="dashboard.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al panel</a></p>
+        </div>
+    </main>
+
+    <footer class="footer-pastel">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                    </a>
+                    <p>Proveedor de repostería premium para negocios y eventos a nivel nacional.</p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (se abre en una pestaña nueva)"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (se abre en una pestaña nueva)"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Enlaces rápidos</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Inicio</a></li>
+                        <li class="mb-2"><a href="index.html#pasteles">Pasteles</a></li>
+                        <li class="mb-2"><a href="index.html#mayoreo">Mayoreo</a></li>
+                        <li class="mb-2"><a href="registro.html">Crear cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Información legal</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Términos y condiciones</li>
+                        <li class="mb-2">Política de privacidad</li>
+                        <li class="mb-2">Política de envíos</li>
+                        <li class="mb-2">Preguntas frecuentes</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Contáctanos</h2>
+                    <address class="contact-info mb-0">
+                        <p class="mb-2"><i class="fas fa-location-dot" aria-hidden="true"></i> León, Gto.</p>
+                        <p class="mb-2"><i class="fas fa-phone" aria-hidden="true"></i> +52 477 123 4567</p>
+                        <p class="mb-2"><i class="fas fa-envelope" aria-hidden="true"></i> ventas@tupasteleria.com</p>
+                        <p class="mb-0"><i class="fas fa-clock" aria-hidden="true"></i> Lun-Vie: 8am-6pm</p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 La Pastelería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalCerrarSesion" tabindex="-1" aria-labelledby="tituloCerrarSesion" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h4" id="tituloCerrarSesion">¿Cerrar sesión?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Saldrás del panel y volverás a la página de inicio.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarSalida">Sí, cerrar sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

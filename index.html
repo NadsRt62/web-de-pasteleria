@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Pasteles premium por mayoreo para cafeterías, bodas y eventos. Pedidos desde 50 unidades.">
+    <title>Proveedor premium de pasteles por mayoreo | La Pastelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body data-pagina="inicio">
+    <header>
+        <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+        <nav class="navbar navbar-expand-lg navbar-pastel sticky-top" aria-label="Navegación principal">
+            <div class="container">
+                <a class="navbar-brand logo" href="index.html">
+                    <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#pasteles">Pasteles</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#mayoreo">Mayoreo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-nav" href="login.html">Iniciar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido">
+        <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 text-center text-lg-start">
+                        <h1 id="titulo-hero" class="hero-title">Pasteles Premium para <span class="highlight">Eventos y Mayoreo</span></h1>
+                        <p class="hero-subtitle texto-suave">Surtimos pasteles frescos por mayoreo para cafeterías, bodas y eventos. Diseños personalizados disponibles.</p>
+                        <ul class="list-unstyled d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
+                            <li class="badge-item"><i class="fas fa-check-circle" aria-hidden="true"></i> Horneado diario</li>
+                            <li class="badge-item"><i class="fas fa-check-circle" aria-hidden="true"></i> Pedidos por mayoreo</li>
+                            <li class="badge-item"><i class="fas fa-check-circle" aria-hidden="true"></i> Diseños personalizados</li>
+                        </ul>
+                        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center justify-content-lg-start">
+                            <a href="#pasteles" class="btn btn-primary"><i class="fas fa-box-open" aria-hidden="true"></i> Ver pasteles</a>
+                            <a href="#contacto" class="btn btn-outline-primary"><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> Solicitar mayoreo</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-image">
+                            <div class="floating-cake cake-main"><img src="imagenes/hero-pastel-boda.webp" alt="Pastel de boda premium de varios pisos"></div>
+                            <div class="floating-cake mini-cake-1"><img src="imagenes/pastel-personalizado.webp" alt="Pastel personalizado decorado"></div>
+                            <div class="floating-cake mini-cake-2"><img src="imagenes/pastel-boda.webp" alt="Pastel de boda con decoración clásica"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cakes-section" id="pasteles" aria-labelledby="titulo-pasteles">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Nuestra colección estrella</p>
+                    <h2 id="titulo-pasteles">Pasteles Premium para Pedidos por Mayoreo</h2>
+                    <p class="section-subtitle texto-suave">Pedido mínimo de 50 unidades. Personaliza tamaños, sabores y decoraciones.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card cake-card h-100">
+                            <div class="cake-image">
+                                <img src="imagenes/boda-clasico.webp" alt="Pastel de boda clásico de varios pisos" loading="lazy">
+                                <span class="cake-badge">Más vendido</span>
+                            </div>
+                            <div class="cake-info d-flex flex-column flex-grow-1">
+                                <h3>Pastel de Boda Clásico</h3>
+                                <p class="texto-suave">Pastel de vainilla de cinco pisos con crema de mantequilla suiza y hoja de oro comestible.</p>
+                                <ul class="cake-details list-unstyled d-flex flex-wrap gap-3">
+                                    <li class="detail"><i class="fas fa-box" aria-hidden="true"></i> Mín: 50 unidades</li>
+                                    <li class="detail"><i class="fas fa-clock" aria-hidden="true"></i> 5-7 días de anticipación</li>
+                                </ul>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <div class="price">
+                                        <span class="price-from">Desde</span>
+                                        <span class="price-amount">$89<small>/unidad</small></span>
+                                    </div>
+                                    <a href="#contacto" class="btn btn-primary btn-sm"><i class="fas fa-cart-plus" aria-hidden="true"></i> Consultar</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card cake-card h-100">
+                            <div class="cake-image">
+                                <img src="imagenes/delicia-floral.webp" alt="Delicia Floral, pastel de limón con flores comestibles" loading="lazy">
+                            </div>
+                            <div class="cake-info d-flex flex-column flex-grow-1">
+                                <h3>Delicia Floral</h3>
+                                <p class="texto-suave">Pastel de limón con crema de flor de saúco y decoraciones florales comestibles.</p>
+                                <ul class="cake-details list-unstyled d-flex flex-wrap gap-3">
+                                    <li class="detail"><i class="fas fa-box" aria-hidden="true"></i> Mín: 75 unidades</li>
+                                    <li class="detail"><i class="fas fa-clock" aria-hidden="true"></i> 7-10 días de anticipación</li>
+                                </ul>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <div class="price">
+                                        <span class="price-from">Desde</span>
+                                        <span class="price-amount">$79<small>/unidad</small></span>
+                                    </div>
+                                    <a href="#contacto" class="btn btn-primary btn-sm"><i class="fas fa-cart-plus" aria-hidden="true"></i> Consultar</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="card cake-card h-100">
+                            <div class="cake-image">
+                                <img src="imagenes/cupcakes-vainilla.webp" alt="Cupcakes de vainilla con buttercream de frambuesa" loading="lazy">
+                                <span class="cake-badge">Popular</span>
+                            </div>
+                            <div class="cake-info d-flex flex-column flex-grow-1">
+                                <h3>Cupcakes de Vainilla</h3>
+                                <p class="texto-suave">Esponjosos cupcakes de vainilla cubiertos con buttercream de frambuesa tradicional.</p>
+                                <ul class="cake-details list-unstyled d-flex flex-wrap gap-3">
+                                    <li class="detail"><i class="fas fa-box" aria-hidden="true"></i> Mín: 100 unidades</li>
+                                    <li class="detail"><i class="fas fa-clock" aria-hidden="true"></i> 3-5 días de anticipación</li>
+                                </ul>
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <div class="price">
+                                        <span class="price-from">Desde</span>
+                                        <span class="price-amount">$25<small>/unidad</small></span>
+                                    </div>
+                                    <a href="#contacto" class="btn btn-primary btn-sm"><i class="fas fa-cart-plus" aria-hidden="true"></i> Consultar</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <a href="login.html" class="btn btn-outline-primary">Inicia sesión para ver el catálogo completo</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section benefits-section" id="mayoreo" aria-labelledby="titulo-beneficios">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-label">Por qué elegirnos</p>
+                    <h2 id="titulo-beneficios">Beneficios de Mayoreo</h2>
+                    <p class="section-subtitle texto-suave">Diseñado para negocios y eventos grandes.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-truck" aria-hidden="true"></i></div>
+                            <h3>Entregas nacionales</h3>
+                            <p>Entrega de productos frescos en todo el país con transporte de temperatura controlada.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-percent" aria-hidden="true"></i></div>
+                            <h3>Descuentos por volumen</h3>
+                            <p>Precios por volumen con descuentos a partir de 100 unidades. Cotizaciones personalizadas disponibles.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-palette" aria-hidden="true"></i></div>
+                            <h3>Marca personalizada</h3>
+                            <p>Agrega tu logotipo, colores y marca para crear una línea de productos única.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
+                            <h3>Horarios flexibles</h3>
+                            <p>Entregas regulares semanales o mensuales con garantía de calidad constante.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta-section" id="contacto" aria-labelledby="titulo-cotizacion">
+            <div class="container">
+                <div class="cta-box">
+                    <h2 id="titulo-cotizacion">Ordenar por mayoreo</h2>
+                    <p>Obtén una cotización para tu negocio.</p>
+                    <form class="cta-form" id="formCotizacion" novalidate>
+                        <div class="row g-3 text-start">
+                            <div class="col-md-6">
+                                <label for="correo_negocio" class="form-label">Correo de tu negocio</label>
+                                <input type="email" id="correo_negocio" name="correo_negocio" class="form-control" autocomplete="email" required aria-describedby="correo_negocio-error">
+                                <div id="correo_negocio-error" class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefono_negocio" class="form-label">Teléfono (opcional)</label>
+                                <input type="tel" id="telefono_negocio" name="telefono_negocio" class="form-control" autocomplete="tel" inputmode="tel" aria-describedby="telefono_negocio-error">
+                                <div id="telefono_negocio-error" class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="unidades_estimadas" class="form-label">Unidades estimadas</label>
+                                <select id="unidades_estimadas" name="unidades_estimadas" class="form-select" required aria-describedby="unidades_estimadas-error">
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="50-100">50-100 unidades</option>
+                                    <option value="100-500">100-500 unidades</option>
+                                    <option value="500+">500+ unidades</option>
+                                </select>
+                                <div id="unidades_estimadas-error" class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <button type="submit" class="btn btn-light w-100"><i class="fas fa-paper-plane" aria-hidden="true"></i> Obtener cotización</button>
+                            </div>
+                        </div>
+                        <div id="alertaCotizacion" class="mt-3 text-start" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-pastel">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-crown" aria-hidden="true"></i> La <span class="logo-sub">Pastelería</span>
+                    </a>
+                    <p>Proveedor de repostería premium para negocios y eventos a nivel nacional.</p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (se abre en una pestaña nueva)"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (se abre en una pestaña nueva)"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h2>Enlaces rápidos</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Inicio</a></li>
+                        <li class="mb-2"><a href="index.html#pasteles">Pasteles</a></li>
+                        <li class="mb-2"><a href="index.html#mayoreo">Mayoreo</a></li>
+                        <li class="mb-2"><a href="registro.html">Crear cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2>Información legal</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Términos y condiciones</li>
+                        <li class="mb-2">Política de privacidad</li>
+                        <li class="mb-2">Política de envíos</li>
+                        <li class="mb-2">Preguntas frecuentes</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h2>Contáctanos</h2>
+                    <address class="contact-info mb-0">
+                        <p class="mb-2"><i class="fas fa-location-dot" aria-hidden="true"></i> León, Gto.</p>
+                        <p class="mb-2"><i class="fas fa-phone" aria-hidden="true"></i> +52 477 123 4567</p>
+                        <p class="mb-2"><i class="fas fa-envelope" aria-hidden="true"></i> ventas@tupasteleria.com</p>
+                        <p class="mb-0"><i class="fas fa-clock" aria-hidden="true"></i> Lun-Vie: 8am-6pm</p>
+                    </address>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 La Pastelería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/validaciones.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
