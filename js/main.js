@@ -1,13 +1,5 @@
-/* =========================================================
-   main.js — Lógica completa con sessionStorage, localStorage,
-   4 roles (admin, usuario, cocina, repartidor), modificaciones
-   y consumo de API JSON (TheMealDB).
-   ========================================================= */
 "use strict";
 
-/* ---------------------------------------------------------
-   Utilidades generales
-   --------------------------------------------------------- */
 function formatoMoneda(numero) {
     return Number(numero).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
 }
@@ -95,9 +87,7 @@ function nombreRol(rol) {
     return mapa[rol] || rol;
 }
 
-/* ---------------------------------------------------------
-   Capa de Persistencia en localStorage
-   --------------------------------------------------------- */
+
 const Almacen = {
     claves: {
         usuarios: "pasteleria_usuarios_v1",
@@ -145,9 +135,7 @@ function buscarProducto(id) {
     return Almacen.obtenerProductos().find((p) => p.id === id);
 }
 
-/* ---------------------------------------------------------
-   Gestión de Sesión en sessionStorage
-   --------------------------------------------------------- */
+
 const Sesion = {
     clave: "pasteleriaSesion",
 
@@ -205,9 +193,6 @@ function iniciarCerrarSesion() {
     });
 }
 
-/* ---------------------------------------------------------
-   Vista: Inicio
-   --------------------------------------------------------- */
 function iniciarInicio() {
     const formulario = document.getElementById("formCotizacion");
     const avisos = document.getElementById("alertaCotizacion");
@@ -230,9 +215,6 @@ function iniciarInicio() {
     });
 }
 
-/* ---------------------------------------------------------
-   Vista: Login (Soporte para 4 roles + botones rápidos)
-   --------------------------------------------------------- */
 function iniciarLogin() {
     const formulario = document.getElementById("formLogin");
     const avisos = document.getElementById("alertaLogin");
@@ -285,9 +267,7 @@ function iniciarLogin() {
     });
 }
 
-/* ---------------------------------------------------------
-   Vista: Registro (Guarda nuevo usuario en localStorage)
-   --------------------------------------------------------- */
+
 function iniciarRegistro() {
     const formulario = document.getElementById("formRegistro");
     const avisos = document.getElementById("alertaRegistro");
@@ -335,9 +315,7 @@ function iniciarRegistro() {
     });
 }
 
-/* ---------------------------------------------------------
-   Vista: Dashboard (4 Roles + Modificación de Pedidos, Usuarios y Perfil)
-   --------------------------------------------------------- */
+
 function iniciarDashboard() {
     const sesion = Sesion.obtener();
     const rol = sesion.rol;
@@ -586,7 +564,6 @@ function iniciarDashboard() {
         });
     }
 
-    /* Modificación de Usuarios/Empleados (Admin) */
     const modalUsuarioEl = document.getElementById("modalUsuarioAdmin");
     if (modalUsuarioEl && rol === "admin") {
         const modalUsuario = new bootstrap.Modal(modalUsuarioEl);
@@ -663,7 +640,6 @@ function iniciarDashboard() {
         });
     }
 
-    /* Modificación de Perfil Propio (Todos los roles) */
     const formMiPerfil = document.getElementById("formMiPerfil");
     if (formMiPerfil) {
         const usuarioActual = Almacen.obtenerUsuarios().find((u) => u.id === sesion.id);
@@ -693,9 +669,7 @@ function iniciarDashboard() {
     renderizarDashboard();
 }
 
-/* ---------------------------------------------------------
-   Vista: Consulta — Catálogo local + Consumo de API JSON (TheMealDB)
-   --------------------------------------------------------- */
+
 function iniciarConsulta() {
     const sesion = Sesion.obtener();
     const esAdmin = sesion && sesion.rol === "admin";
@@ -958,9 +932,7 @@ function iniciarConsulta() {
     consultarApiPostres();
 }
 
-/* ---------------------------------------------------------
-   Vista: Captura — Nuevo pedido guardado en localStorage
-   --------------------------------------------------------- */
+
 function iniciarCaptura() {
     const formulario = document.getElementById("formPedido");
     const avisos = document.getElementById("alertaPedido");
@@ -1125,9 +1097,7 @@ function iniciarCaptura() {
     });
 }
 
-/* ---------------------------------------------------------
-   Arranque
-   --------------------------------------------------------- */
+
 document.addEventListener("DOMContentLoaded", () => {
     if (document.body.hasAttribute("data-protegida") && !Sesion.activa()) return;
     iniciarCerrarSesion();
