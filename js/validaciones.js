@@ -1,8 +1,4 @@
-/* =========================================================
-   validaciones.js — Validación de formularios en el cliente
-   Cada formulario define un "esquema": { idDelCampo: reglas }.
-   Los mensajes se muestran en el elemento #idDelCampo-error.
-   ========================================================= */
+
 "use strict";
 
 const Validaciones = (() => {
