@@ -1,9 +1,6 @@
-/* =========================================================
-   datos.js — Datos iniciales del sistema (4 Roles)
-   ========================================================= */
 "use strict";
 
-/* Credenciales iniciales para los 4 roles */
+
 const USUARIOS_INICIALES = [
     {
         id: "USR-01",
