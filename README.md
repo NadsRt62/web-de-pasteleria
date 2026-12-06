@@ -2,24 +2,21 @@
 
 Prototipo web navegable y responsivo de **La Pastelería**, proveedor de pasteles por mayoreo para cafeterías, bodas y eventos. Es un prototipo **sin backend**: la sesión, los datos y los pedidos se simulan en el navegador.
 
-**Materia:** Aplicaciones Web · Universidad Tecnológica de León · ITIID
+**Materia:** Aplicaciones Web · Universidad Tecnológica de León · ITIID · Grupo LDSM 404  
+**Equipo:** Código Rosa  
+**Docente:** María de Jesús Sánchez Solís
 
 ## Integrantes y roles
-
-| Integrante | Rol |
-| --- | --- |
-| _(nombre)_ | 1. Coordinador y gestor del repositorio |
-| _(nombre)_ | 2. Diseñador UX/UI |
-| _(nombre)_ | 3. Desarrollador Front-End 1 (acceso) |
-| _(nombre)_ | 4. Desarrollador Front-End 2 (módulos) |
-| _(nombre)_ | 5. QA responsivo y documentación |
+| Integrante | Rol | Responsabilidades principales |
+| --- | --- | --- |
+| **Nadia Guadalupe Rodríguez Torres** | Coordinadora, Gestora de Repositorio y Front-End (Acceso) | Administración de GitHub (ramas, pull requests y GitHub Pages), vistas de `index.html`, `login.html` y `registro.html`, validaciones y datos simulados. |
+| **Jéssica Odalis Jiménez Tejeda** | Diseñadora UX/UI y Front-End (Módulos) | Guía de estilo, `estilos/style.css` con variables `:root`, consistencia de navbar/footer y vistas de `consulta.html` y `captura.html`. |
+| **Naomi Yiree García Romero** | Front-End (Dashboard), QA Responsivo y Documentación | Vista `dashboard.html`, tablero Kanban en Trello, validación W3C, pruebas responsivas con capturas, mapa de navegación y `README.md`. |
 
 ## Tecnologías
-
 HTML5 · CSS3 · JavaScript (ES6) · Bootstrap 5.3 (CDN) · Font Awesome 6 · Google Fonts (Playfair Display y Poppins) · Git/GitHub
 
 ## Cómo ejecutarlo
-
 1. Descarga o clona el repositorio.
 2. Abre `index.html` en el navegador (doble clic). No requiere instalar nada, pero sí conexión a internet para cargar Bootstrap, los iconos y las fuentes desde su CDN.
 3. Alternativa: publícalo con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz).
@@ -57,55 +54,49 @@ web_pasteleria/
 ```
 
 ## Mapa de navegación
-
 ![Mapa de navegación](docs/mapa-navegacion.png)
-
 Flujo completo: **Inicio → Login/Registro → Dashboard → Catálogo / Nuevo pedido → Cerrar sesión → Inicio**. Las vistas internas (`dashboard`, `consulta`, `captura`) requieren sesión; si no la hay, redirigen a `login.html`.
 
 ## Guía de estilo
-
 - **Paleta:** rosa claro `#F2CED5`, crema `#F2DCC9`, naranja `#D9593D`, rojo óxido `#A63429`, marrón oscuro `#590202`.
 - **Tipografías:** Playfair Display (títulos) y Poppins (texto).
 - **Componentes de Bootstrap usados:** rejilla, navbar colapsable, cards, formularios, botones, tablas responsivas, alerts, modales y tabs.
 
 ## Matriz de trazabilidad
 
-> Ajusta los RF y RNF para que coincidan con los del documento de la Actividad 3.
-
 | Requerimiento | Vista (archivo) | Componentes Bootstrap / JavaScript | Evidencia de verificación |
 | --- | --- | --- | --- |
-| RF-01 Registrar usuarios | `registro.html` | Formulario Bootstrap; validación en `js/validaciones.js` | Mensajes de error por campo y alerta de éxito |
-| RF-02 Iniciar sesión | `login.html` → `dashboard.html` | Formulario, validación y redirección simulada | Las cuentas de demo de cada rol permiten el acceso; una incorrecta muestra error |
-| RF-08 Control de acceso por roles (admin, usuario, cocina, repartidor) | `dashboard.html`, `consulta.html`, `captura.html` | Atributo `data-roles`, `Sesion` en `js/main.js`, pestañas y modales de Bootstrap | Cada rol ve menús, pedidos y acciones distintos; cocina y repartidor no acceden a `captura.html` |
-| RF-03 Consultar catálogo | `consulta.html` | Tabla responsiva, buscador y filtro en `js/main.js`, modal de detalle | El filtro actualiza los resultados de los datos simulados |
-| RF-04 Solicitar cotización de mayoreo | `index.html` (`#contacto`) | Formulario con validación, alerta de éxito | Alerta de confirmación tras enviar datos válidos |
-| RF-05 Capturar pedidos | `captura.html` | Formulario, contador +/−, resumen con descuento por volumen | El pedido aparece en el resumen del panel con su folio |
-| RF-06 Ver resumen de pedidos | `dashboard.html` | Tarjetas de indicadores, tabs, tabla de pedidos | Indicadores calculados desde los datos simulados |
-| RF-07 Cerrar sesión | Todas las vistas internas | Modal de confirmación | Al confirmar regresa a `index.html` y el panel vuelve a pedir login |
-| RNF-03 Responsividad | Todas las vistas | Rejilla, navbar colapsable, `table-responsive`, `img-fluid` | Capturas a 360, 768 y 1366 px |
-| RNF-04 Accesibilidad básica | Todas las vistas | Etiquetas asociadas, navegación por teclado, contraste, enlace «Saltar al contenido» | Revisión manual y validador W3C |
+| RF-01 Registrar usuarios | `registro.html` | Formulario Bootstrap; validación en `js/validaciones.js` | Mensajes de error por campo, validación de contraseña y alerta de éxito al registrar |
+| RF-02 Iniciar y cerrar sesión | `login.html` → `dashboard.html` | Formulario, botones demo por rol, redirección en `js/main.js` y modal `#modalCerrarSesion` | Las credenciales demo permiten el acceso; una incorrecta muestra error; al cerrar sesión vuelve a `index.html` |
+| RF-03 Consultar catálogo | `consulta.html` | Tabla responsiva, buscador, filtro por categoría en `js/main.js`, modal `#modalProducto` y consumo de API JSON | El buscador y los filtros actualizan la tabla en tiempo real y el modal muestra el detalle |
+| RF-04 Gestión de catálogo (Admin) y cotización | `consulta.html`, `index.html` (`#contacto`) | Modal CRUD `#modalProductoAdmin` (alta/edición/baja) y formulario de cotización `#formCotizacion` | El administrador agrega, edita o elimina productos; la cotización muestra alerta de confirmación |
+| RF-05 Capturar pedidos por mayoreo | `captura.html` | Formulario `#formPedido`, botones +/−, contador de caracteres y resumen con cálculo automático | Calcula subtotal, descuento por volumen (10% / 15%) y agrega el pedido con folio al panel |
+| RF-06 Gestión y resumen de pedidos | `dashboard.html` | Tarjetas de indicadores, tabs (`#tabsActividad`), tabla de pedidos y modal `#modalEditarPedido` | Los indicadores se calculan desde `js/datos.js` y cocina/repartidor actualizan estados del pedido |
+| RF-07 Control de acceso y gestión de roles | `dashboard.html`, `consulta.html`, `captura.html` | Atributo `data-roles`, pestaña `#panel-usuarios`, modal `#modalUsuarioAdmin` y `sessionStorage` | Cada rol (admin, usuario, cocina, repartidor) ve menús y acciones distintas; cocina y repartidor no acceden a `captura.html` |
+| RNF-02 Usabilidad | Todas las vistas | Navbar consistente, breadcrumbs, alertas `aria-live` y guía de estilo en `estilos/style.css` | Flujo navegable sin enlaces rotos y retroalimentación clara en cada acción |
+| RNF-03 Responsividad | Todas las vistas | Sistema de rejilla Bootstrap, menú hamburguesa, `table-responsive` e imágenes adaptables | Capturas en `docs/evidencias-responsive/` a 360, 390, 768, 1024 y 1366 px más dispositivo móvil real |
+| RNF-04 Accesibilidad básica | Todas las vistas | HTML5 semántico, `label` en campos, `alt` en imágenes y enlace «Saltar al contenido» | Validación en W3C sin errores graves y navegación funcional con teclado |
+
 
 ## Pruebas de responsividad (bitácora)
 
-Guarda las capturas en `docs/evidencias-responsive/` y completa la tabla.
+Las capturas de evidencia de cada resolución se encuentran en `docs/evidencias-responsive/`.
 
 | Dispositivo | Tamaño (px) | Vistas probadas | Resultado | Observaciones |
 | --- | --- | --- | --- | --- |
-| Móvil compacto (Android) | 360 × 640 | | | |
-| Móvil estándar (iPhone) | 390 × 844 | | | |
-| Tablet vertical | 768 × 1024 | | | |
-| Tablet horizontal / laptop pequeña | 1024 × 768 | | | |
-| Laptop / escritorio | 1366 × 768 y 1920 × 1080 | | | |
-| Dispositivo móvil real | _(modelo)_ | | | |
+| Móvil compacto (Android) | 360 × 640 | Todas (6 vistas) | Aprobado | Menú hamburguesa funcional, formularios en una columna y sin scroll horizontal |
+| Móvil estándar (iPhone) | 390 × 844 | Todas (6 vistas) | Aprobado | Tarjetas apiladas, tablas con desplazamiento propio (`table-responsive`) y botones táctiles adecuados |
+| Tablet vertical | 768 × 1024 | Todas (6 vistas) | Aprobado | Rejilla en 2 columnas, navbar y dashboard reorganizados correctamente |
+| Tablet horizontal / laptop pequeña | 1024 × 768 | Todas (6 vistas) | Aprobado | Navbar expandida y rejilla en 3 o más columnas sin desbordes |
+| Laptop / escritorio | 1366 × 768 y 1920 × 1080 | Todas (6 vistas) | Aprobado | Contenido centrado con ancho máximo y buen aprovechamiento del espacio |
+| Dispositivo móvil real | samsung galaxy s24 | Todas (6 vistas) | Aprobado | Navegación táctil, lectura de texto y contraste verificados en equipo físico |
+
 
 ## Declaración de uso de IA
+Se utilizó un asistente de IA como apoyo para estructurar el prototipo, corregir errores de código y revisar la accesibilidad. Todas las integrantes del equipo revisaron el código y pueden explicar su funcionamiento.
 
-Se utilizó un asistente de IA (Claude, de Anthropic) como apoyo para estructurar el prototipo, generar código base y revisar la accesibilidad. El equipo revisó el código y puede explicar su funcionamiento.
-
-_(Edita o elimina este apartado según lo que haya hecho realmente tu equipo.)_
 
 ## Limitaciones conocidas
-
 - La sesión vive en `sessionStorage` (se pierde al cerrar la pestaña); usuarios, productos y pedidos viven en `localStorage` del navegador.
 - Los roles se controlan solo en el navegador: es una simulación y no sustituye una autenticación real con backend.
 - Las páginas de «Información legal» del pie de página son texto de ejemplo.
